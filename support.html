@@ -1,38 +1,663 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>密格Widget (MiniGrid) — Support / 技术支持</title>
+  <title>MiniGrid — Support &amp; User Guide</title>
   <style>
-    :root { --bg: #f6fafd; --card: #ffffff; --text: #1c2430; --sub: #5b6777; --accent: #3a87ff; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #0c121c; --card: #151d2b; --text: #eef3fa; --sub: #9aa7b8; --accent: #5ba0ff; }
+    :root {
+      --bg: #f6fafd;
+      --card: #ffffff;
+      --surface: #f0f5fb;
+      --text: #1c2430;
+      --sub: #5b6777;
+      --accent: #3a87ff;
+      --accent-soft: rgba(58, 135, 255, 0.12);
+      --border: rgba(28, 36, 48, 0.08);
     }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-    main { max-width: 720px; margin: 40px auto; padding: 0 20px; }
-    .card { background: var(--card); border-radius: 20px; padding: 28px 26px; box-shadow: 0 8px 30px rgba(0,0,0,0.06); margin-bottom: 24px; }
-    h1 { font-size: 24px; margin: 0 0 8px; }
-    h2 { font-size: 16px; margin: 20px 0 6px; color: var(--accent); }
-    p { font-size: 15px; margin: 6px 0; }
-    a { color: var(--accent); }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c121c;
+        --card: #151d2b;
+        --surface: #1c2638;
+        --text: #eef3fa;
+        --sub: #9aa7b8;
+        --accent: #5ba0ff;
+        --accent-soft: rgba(91, 160, 255, 0.18);
+        --border: rgba(238, 243, 250, 0.1);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "PingFang TC", "Hiragino Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 720px; margin: 20px auto 48px; padding: 0 16px; }
+    .lang-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--sub);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: 24px; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .hero p { margin: 0; color: var(--sub); font-size: 15px; }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
+    }
+    .steps { display: grid; gap: 10px; }
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .step-num {
+      flex: 0 0 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .step-body strong { display: block; font-size: 15px; margin-bottom: 2px; }
+    .step-body span { font-size: 14px; color: var(--sub); }
+    details.guide-item {
+      border-top: 1px solid var(--border);
+      padding: 13px 0;
+    }
+    details.guide-item:first-of-type { border-top: none; padding-top: 2px; }
+    details.guide-item:last-of-type { padding-bottom: 2px; }
+    details.guide-item summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.guide-item summary::-webkit-details-marker { display: none; }
+    details.guide-item summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--sub);
+      flex-shrink: 0;
+    }
+    details.guide-item[open] summary::after { content: "−"; color: var(--accent); }
+    details.guide-item .guide-body {
+      margin: 8px 0 2px;
+      font-size: 14.5px;
+      color: var(--sub);
+    }
+    details.guide-item .guide-body ol,
+    details.guide-item .guide-body ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    details.guide-item .guide-body li { margin-bottom: 4px; }
+    .legal-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+    .legal-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .legal-pill:hover { opacity: 0.85; }
+    .lang-pane { display: none; }
+    .lang-pane.active { display: block; }
   </style>
 </head>
 <body>
   <main>
-    <section class="card">
-      <h1>密格Widget / MiniGrid 技术支持</h1>
-      <p>在一块桌面小组件内收纳 9 / 24 / 30 个常用应用，支持高密度紧凑布局、一键直达与图标隐私伪装。</p>
-      <h2>如何添加小组件？</h2>
-      <p>在主屏幕空白处长按进入编辑模式 → 点击左上角「编辑 / +」→ 搜索并选择「密格Widget（MiniGrid）」→ 选择小号（9 个）、中号（24 个）或大号（30 个）添加到桌面。</p>
-      <h2>如何设置应用隐私伪装？</h2>
-      <p>打开密格Widget → 切换到「排序」标签页 → 轻点任意已选应用图标，即可自定义桌面显示名称与伪装图标（支持内置伪装图标或相册自选裁切）。</p>
-      <h2>如何制作透明背景小组件？</h2>
-      <p>在主屏幕滑到最右侧空白页并截屏 → 打开密格Widget「外观」页 → 选择「壁纸透明」并导入空白页截图 → 选择小组件所在桌面位置即可自动精准裁切。</p>
-      <h2>隐私与协议 / Legal</h2>
-      <p><a href="./privacy-policy.html">查看隐私政策 / View Privacy Policy</a></p>
-      <p><a href="./terms-of-use.html">查看用户协议 / View Terms of Use</a></p>
-    </section>
+    <nav class="lang-bar" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="zh-Hans">简体中文</button>
+      <button type="button" class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+      <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+    </nav>
+
+    <!-- ===================== ENGLISH ===================== -->
+    <div class="lang-pane" data-lang-pane="en">
+      <section class="card hero">
+        <h1>MiniGrid Support &amp; User Guide</h1>
+        <p>Pack 9, 24, or 30 favorite apps into one high-density Home Screen widget — with one-tap launch, transparent wallpaper backgrounds, custom icons, and cutout stickers.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Quick Start</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <strong>Pick your apps</strong>
+              <span>Open the Pick tab and tap up to 30 apps you use every day. Use the search bar to find any app quickly.</span>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <strong>Arrange &amp; customize</strong>
+              <span>Drag to reorder apps in the Order tab, or tap any icon to customize its display name and icon.</span>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <strong>Add to Home Screen</strong>
+              <span>Long-press an empty area on your Home Screen → tap Edit / "+" → search for MiniGrid → pick Small (9), Medium (24), or Large (30).</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">User Guide</h2>
+        <details class="guide-item" open>
+          <summary>How to add a MiniGrid widget to your Home Screen</summary>
+          <div class="guide-body">
+            <ol>
+              <li>Touch and hold an empty area on your Home Screen until the apps jiggle.</li>
+              <li>Tap <strong>Edit</strong> → <strong>Add Widget</strong> (or the <strong>+</strong> button) in the top-left corner.</li>
+              <li>Search for <strong>MiniGrid</strong> and choose Small (9 apps), Medium (24 apps), or Large (30 apps).</li>
+              <li>Choose either the classic customizable grid or the Liquid Glass style, then tap <strong>Add Widget</strong>.</li>
+            </ol>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>How to customize app icons &amp; display names (Privacy Disguise)</summary>
+          <div class="guide-body">
+            <p>Go to the <strong>Order</strong> tab and tap any selected app icon to change its widget display name and icon. You can pick built-in disguise icons, crop any photo from your library, or use on-device cutout mode for transparent icons.</p>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>How to set up a transparent wallpaper background</summary>
+          <div class="guide-body">
+            <ol>
+              <li>Swipe to an empty Home Screen page (jiggle mode → swipe right) and take a screenshot.</li>
+              <li>Open MiniGrid → <strong>Style</strong> tab → choose <strong>Transparent Wallpaper</strong> and import that screenshot.</li>
+              <li>Select the exact position where your widget sits on the Home Screen for seamless blending.</li>
+            </ol>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>How to create transparent stickers &amp; custom cards</summary>
+          <div class="guide-body">
+            <p>Open the <strong>Style</strong> tab and enter <strong>Creative Studio</strong>. You can remove photo backgrounds on-device to make floating transparent stickers, or design custom widget cards and add them via the MiniGrid Sticker widget.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">FAQ</h2>
+        <details class="guide-item">
+          <summary>Why does tapping some apps briefly open MiniGrid first?</summary>
+          <div class="guide-body">
+            <p>Most supported apps launch directly in one tap. For certain apps whose iOS launch schemes behave more reliably through a relay, MiniGrid briefly forwards the launch with zero ads and zero extra steps.</p>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>Why isn't a specific app listed in the catalog?</summary>
+          <div class="guide-body">
+            <p>MiniGrid only includes apps with verified iOS launch schemes so every shortcut works reliably. You can also switch your catalog region in <strong>Settings</strong> to browse regional apps.</p>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>My widget didn't update immediately after editing</summary>
+          <div class="guide-body">
+            <p>iOS occasionally throttles background widget refreshes. Return to the Home Screen and wait a second, or open MiniGrid briefly to trigger an immediate sync.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Legal</h2>
+        <div class="legal-links">
+          <a class="legal-pill" href="./privacy-policy.html">Privacy Policy (English)</a>
+          <a class="legal-pill" href="./terms-of-use.html">Terms of Use (English)</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== 简体中文 ===================== -->
+    <div class="lang-pane" data-lang-pane="zh-Hans">
+      <section class="card hero">
+        <h1>小小widget 技术支持与使用说明</h1>
+        <p>在一块桌面小组件内收纳 9 / 24 / 30 个常用应用，支持一键直达、壁纸透明融合、个性换标与透明抠图贴纸。</p>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">快速上手</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <strong>挑选常用应用</strong>
+              <span>在「选择」页轻点添加最多 30 个常用应用，也可通过底部搜索快速定位。</span>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <strong>排序与个性换标</strong>
+              <span>在「排序」页长按拖动调整位置，轻点任意图标即可自定义显示名称与个性图标。</span>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <strong>添加到主屏幕</strong>
+              <span>长按主屏幕空白处 → 左上角「编辑 / +」→ 搜索「小小widget」→ 选择小号（9 个）、中号（24 个）或大号（30 个）。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">功能使用说明</h2>
+        <details class="guide-item" open>
+          <summary>如何添加桌面小组件？</summary>
+          <div class="guide-body">
+            <ol>
+              <li>在主屏幕空白处长按进入抖动编辑模式。</li>
+              <li>点击左上角「编辑」→「添加小组件」（或「+」号）。</li>
+              <li>搜索「小小widget」，根据需要选择小号（9 个）、中号（24 个）或大号（30 个）。</li>
+              <li>可选经典自定义背景款或通透玻璃款，点击「添加小组件」即可。</li>
+            </ol>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>如何设置应用个性换标与改名？</summary>
+          <div class="guide-body">
+            <p>切换到「排序」标签页，轻点任意已选应用图标，即可自定义桌面显示名称和图标（支持内置伪装图标、相册自选裁切以及本地智能抠图）。</p>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>如何制作透明背景小组件？</summary>
+          <div class="guide-body">
+            <ol>
+              <li>长按桌面进入编辑模式，滑到最右侧空白页并截屏。</li>
+              <li>打开小小widget →「外观」页 → 选择「壁纸透明」并导入刚才的空白页截图。</li>
+              <li>选择小组件所在桌面位置，即可自动精准裁切实现无缝透明。</li>
+            </ol>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>如何制作透明贴纸与创意卡片？</summary>
+          <div class="guide-body">
+            <p>在「外观」页进入「创意工坊」，可一键本地抠图制作悬浮透明贴纸或自定义创意卡片，再在桌面添加「小小widget 贴纸组件」展示。</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">常见问题</h2>
+        <details class="guide-item">
+          <summary>为什么个别应用点击后会短暂闪过主 App 再跳转？</summary>
+          <div class="guide-body">
+            <p>大多数应用支持免中转直接打开；少数应用因系统或第三方协议限制需通过主 App 静默中转。中转路径全程零广告、无额外操作。</p>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>为什么某个应用没有出现在列表里？</summary>
+          <div class="guide-body">
+            <p>为保证每个快捷方式都能正常打开，列表仅收录经实测具备有效 iOS 跳转协议的应用。你也可以在「设置」页切换应用地区，查看更多地区常用应用。</p>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>修改后桌面小组件没有立刻刷新怎么办？</summary>
+          <div class="guide-body">
+            <p>iOS 系统偶尔会延迟调度小组件刷新。返回桌面稍候 1–2 秒，或重新打开一次主 App 即可触发即时同步。</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">隐私与协议</h2>
+        <div class="legal-links">
+          <a class="legal-pill" href="./privacy-policy.html">隐私政策（English）</a>
+          <a class="legal-pill" href="./terms-of-use.html">用户协议（English）</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== 繁體中文 ===================== -->
+    <div class="lang-pane" data-lang-pane="zh-Hant">
+      <section class="card hero">
+        <h1>小小widget 技術支援與使用說明</h1>
+        <p>在一塊桌面小工具內收納 9 / 24 / 30 個常用 App，支援一鍵直達、透明桌布融合、個性換標與透明去背貼紙。</p>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">快速上手</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <strong>挑選常用 App</strong>
+              <span>在「選擇」分頁輕點加入最多 30 個常用 App，也可使用底部搜尋快速尋找。</span>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <strong>排序與個性換標</strong>
+              <span>在「排序」分頁長按拖曳調整順序，輕點任一圖示即可自訂顯示名稱與個性圖示。</span>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <strong>加入主畫面</strong>
+              <span>長按主畫面空白處 → 左上角「編輯 / +」→ 搜尋「小小widget」→ 選擇小（9 個）、中（24 個）或大（30 個）。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">功能使用說明</h2>
+        <details class="guide-item" open>
+          <summary>如何新增桌面小工具？</summary>
+          <div class="guide-body">
+            <ol>
+              <li>在主畫面空白處長按進入編輯模式。</li>
+              <li>點擊左上角「編輯」→「加入小工具」（或「+」按鈕）。</li>
+              <li>搜尋「小小widget」，依需求選擇小（9 個）、中（24 個）或大（30 個）。</li>
+              <li>可選擇經典自訂背景款或透明玻璃款，點擊「加入小工具」即可。</li>
+            </ol>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>如何自訂 App 圖示與顯示名稱？</summary>
+          <div class="guide-body">
+            <p>切換到「排序」分頁，輕點任一已選 App 圖示，即可自訂桌面顯示名稱與圖示（支援內建圖示、相簿裁切與本機智慧去背）。</p>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>如何製作透明背景小工具？</summary>
+          <div class="guide-body">
+            <ol>
+              <li>長按主畫面進入編輯模式，滑到最右側空白頁並截圖。</li>
+              <li>打開小小widget →「外觀」分頁 → 選擇「透明桌布」並匯入空白頁截圖。</li>
+              <li>選擇小工具所在桌面位置，即可自動精準裁切實現無縫透明效果。</li>
+            </ol>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>如何製作透明貼紙與創意卡片？</summary>
+          <div class="guide-body">
+            <p>在「外觀」分頁進入「創意工坊」，可於本機一鍵去背製作懸浮透明貼紙或自訂卡片，再於桌面新增「小小widget 貼紙小工具」展示。</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">常見問題</h2>
+        <details class="guide-item">
+          <summary>為什麼部分 App 點擊後會短暫經過主 App 再開啟？</summary>
+          <div class="guide-body">
+            <p>多數 App 支援免中轉直接開啟；少數 App 因系統或第三方協議限制需透過主 App 靜默轉跳，轉跳過程全程零廣告且無需額外操作。</p>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>為什麼某個 App 沒有出現在清單中？</summary>
+          <div class="guide-body">
+            <p>為確保每個捷徑都能正常啟動，清單僅收錄經實測具備有效 iOS 啟動協議的 App。你也可以在「設定」分頁切換目錄地區以瀏覽更多在地 App。</p>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>編輯後桌面小工具沒有立即更新怎麼辦？</summary>
+          <div class="guide-body">
+            <p>iOS 偶爾會延遲小工具更新。回到主畫面稍等 1–2 秒，或重新開啟一次主 App 即可觸發即時同步。</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">隱私與條款</h2>
+        <div class="legal-links">
+          <a class="legal-pill" href="./privacy-policy.html">隱私權政策（English）</a>
+          <a class="legal-pill" href="./terms-of-use.html">使用者條款（English）</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== 日本語 ===================== -->
+    <div class="lang-pane" data-lang-pane="ja">
+      <section class="card hero">
+        <h1>MiniGrid サポート・使い方ガイド</h1>
+        <p>1つのホーム画面ウィジェットに最大 9 / 24 / 30 個のアプリを高密度に収納。ワンタップ起動、透過壁紙、アイコン着せ替え、切り抜きステッカーに対応しています。</p>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">クイックスタート</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <strong>アプリを選ぶ</strong>
+              <span>「選択」タブでよく使うアプリを最大30個までタップして追加します。検索バーからも素早く探せます。</span>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <strong>並び替え・アイコン変更</strong>
+              <span>「並び替え」タブでドラッグして順番を調整。アイコンをタップすると名前や見た目をカスタマイズできます。</span>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <strong>ホーム画面に追加</strong>
+              <span>ホーム画面の空白を長押し → 左上の「編集 / +」→「MiniGrid」を検索 → 小（9個）・中（24個）・大（30個）を選択します。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">使い方ガイド</h2>
+        <details class="guide-item" open>
+          <summary>ホーム画面にウィジェットを追加する方法</summary>
+          <div class="guide-body">
+            <ol>
+              <li>ホーム画面の空白部分を長押しして編集モードにします。</li>
+              <li>左上の「編集」→「ウィジェットを追加」（または「+」ボタン）をタップします。</li>
+              <li>「MiniGrid」を検索し、小（9個）・中（24個）・大（30個）からサイズを選びます。</li>
+              <li>クラシック背景スタイルまたはガラススタイルを選び、「ウィジェットを追加」をタップします。</li>
+            </ol>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>アプリ名やアイコンを着せ替える方法</summary>
+          <div class="guide-body">
+            <p>「並び替え」タブで選択済みアプリアイコンをタップすると、ウィジェット上の表示名とアイコンを変更できます。内蔵アイコン、写真ライブラリからのトリミング、端末内切り抜きに対応しています。</p>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>透明壁紙ウィジェットの設定方法</summary>
+          <div class="guide-body">
+            <ol>
+              <li>ホーム画面を編集モードにして一番右の空白ページへスワイプし、スクリーンショットを撮ります。</li>
+              <li>MiniGrid の「外観」タブ →「透過壁紙」を選び、先ほどのスクリーンショットを読み込みます。</li>
+              <li>ウィジェットの配置位置を選ぶと、壁紙に合わせて自動で位置調整されます。</li>
+            </ol>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>透過ステッカー・カスタムカードの作り方</summary>
+          <div class="guide-body">
+            <p>「外観」タブの「クリエイティブスタジオ」から、写真の背景を端末内で切り抜いて透過ステッカーを作成したり、オリジナルカードを作ってステッカーウィジェットとして配置できます。</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">よくある質問（FAQ）</h2>
+        <details class="guide-item">
+          <summary>一部のアプリを起動するときに一瞬 MiniGrid が開くのはなぜですか？</summary>
+          <div class="guide-body">
+            <p>ほとんどのアプリは直接起動しますが、一部のアプリは iOS の起動仕様上 MiniGrid を経由する方が安定して開けます。経由時に広告が表示されることはありません。</p>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>使いたいアプリが一覧に見つかりません</summary>
+          <div class="guide-body">
+            <p>確実に起動できるよう、動作確認済みの URL スキームを持つアプリのみを掲載しています。「設定」タブでカタログ地域を切り替えると、各地域のアプリも表示できます。</p>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary>編集後すぐにウィジェットへ反映されません</summary>
+          <div class="guide-body">
+            <p>iOS の仕様により更新が数秒遅れることがあります。ホーム画面に戻って少し待つか、MiniGrid を一度開き直すと即座に同期されます。</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">法的情報</h2>
+        <div class="legal-links">
+          <a class="legal-pill" href="./privacy-policy.html">プライバシーポリシー（English）</a>
+          <a class="legal-pill" href="./terms-of-use.html">利用規約（English）</a>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <script>
+    (function () {
+      var SUPPORTED = ["en", "zh-Hans", "zh-Hant", "ja"];
+      var TITLES = {
+        "en": "MiniGrid — Support & User Guide",
+        "zh-Hans": "小小widget — 技术支持与使用说明",
+        "zh-Hant": "小小widget — 技術支援與使用說明",
+        "ja": "MiniGrid — サポート・使い方ガイド"
+      };
+      var STORAGE_KEY = "minigrid_support_lang";
+
+      function normalizeLang(raw) {
+        if (!raw) return null;
+        var s = String(raw).trim().toLowerCase().replace(/_/g, "-");
+        if (s === "zh-hant" || s.indexOf("zh-hant-") === 0 || s.indexOf("zh-tw") === 0 || s.indexOf("zh-hk") === 0 || s.indexOf("zh-mo") === 0) {
+          return "zh-Hant";
+        }
+        if (s === "zh" || s === "zh-hans" || s.indexOf("zh-hans-") === 0 || s.indexOf("zh-cn") === 0 || s.indexOf("zh-sg") === 0) {
+          return "zh-Hans";
+        }
+        if (s === "ja" || s.indexOf("ja-") === 0) {
+          return "ja";
+        }
+        if (s === "en" || s.indexOf("en-") === 0) {
+          return "en";
+        }
+        return null;
+      }
+
+      function detectInitialLang() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var fromQuery = normalizeLang(params.get("lang"));
+          if (fromQuery) return fromQuery;
+        } catch (e) {}
+
+        try {
+          var saved = normalizeLang(localStorage.getItem(STORAGE_KEY));
+          if (saved) return saved;
+        } catch (e) {}
+
+        var navLangs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+        for (var i = 0; i < navLangs.length; i++) {
+          var matched = normalizeLang(navLangs[i]);
+          if (matched) return matched;
+        }
+        return "en";
+      }
+
+      function applyLang(lang, persist) {
+        if (SUPPORTED.indexOf(lang) === -1) lang = "en";
+        document.documentElement.lang = lang;
+        document.title = TITLES[lang] || TITLES["en"];
+
+        var panes = document.querySelectorAll("[data-lang-pane]");
+        for (var i = 0; i < panes.length; i++) {
+          panes[i].classList.toggle("active", panes[i].getAttribute("data-lang-pane") === lang);
+        }
+
+        var buttons = document.querySelectorAll(".lang-btn[data-lang]");
+        for (var j = 0; j < buttons.length; j++) {
+          var isActive = buttons[j].getAttribute("data-lang") === lang;
+          buttons[j].classList.toggle("active", isActive);
+          buttons[j].setAttribute("aria-pressed", isActive ? "true" : "false");
+        }
+
+        if (persist) {
+          try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+          try {
+            var url = new URL(window.location.href);
+            url.searchParams.set("lang", lang);
+            window.history.replaceState(null, "", url.toString());
+          } catch (e) {}
+        }
+      }
+
+      var buttons = document.querySelectorAll(".lang-btn[data-lang]");
+      for (var k = 0; k < buttons.length; k++) {
+        buttons[k].addEventListener("click", function () {
+          applyLang(this.getAttribute("data-lang"), true);
+        });
+      }
+
+      applyLang(detectInitialLang(), false);
+    })();
+  </script>
 </body>
 </html>

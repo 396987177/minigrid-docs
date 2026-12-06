@@ -1,91 +1,67 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>密格Widget (MiniGrid) — Terms of Use / 用户协议</title>
+  <title>MiniGrid — Terms of Use</title>
   <style>
-    :root { --bg: #f6fafd; --card: #ffffff; --text: #1c2430; --sub: #5b6777; --accent: #3a87ff; }
+    :root { --bg: #f6fafd; --card: #ffffff; --text: #1c2430; --sub: #5b6777; --accent: #3a87ff; --border: rgba(28, 36, 48, 0.08); }
     @media (prefers-color-scheme: dark) {
-      :root { --bg: #0c121c; --card: #151d2b; --text: #eef3fa; --sub: #9aa7b8; --accent: #5ba0ff; }
+      :root { --bg: #0c121c; --card: #151d2b; --text: #eef3fa; --sub: #9aa7b8; --accent: #5ba0ff; --border: rgba(238, 243, 250, 0.1); }
     }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-    main { max-width: 720px; margin: 40px auto; padding: 0 20px; }
-    .card { background: var(--card); border-radius: 20px; padding: 28px 26px; box-shadow: 0 8px 30px rgba(0,0,0,0.06); margin-bottom: 24px; }
-    h1 { font-size: 24px; margin: 0 0 6px; }
-    h2 { font-size: 17px; margin: 22px 0 8px; color: var(--accent); }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    main { max-width: 720px; margin: 32px auto; padding: 0 18px 40px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px 24px; box-shadow: 0 8px 30px rgba(0,0,0,0.05); }
+    h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.02em; }
+    h2 { font-size: 16px; margin: 22px 0 8px; color: var(--accent); }
     .meta { color: var(--sub); font-size: 13px; margin-bottom: 18px; }
     p, li { font-size: 15px; }
-    ul { padding-left: 20px; }
-    a { color: var(--accent); }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .footer-links { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; color: var(--sub); display: flex; gap: 16px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
   <main>
     <section class="card">
-      <h1>密格Widget 用户协议</h1>
-      <div class="meta">更新日期：2026 年 12 月</div>
-      <p>欢迎使用 <strong>密格Widget（MiniGrid）</strong>。下载、安装或使用本应用即表示您同意受本用户协议（下称“本协议”）的约束。</p>
-
-      <h2>1. 服务说明</h2>
-      <p>密格Widget 是一款运行于 iOS 设备的本地桌面小组件工具，帮助用户在一块桌面小组件中高效整理并快捷启动已安装的常用应用，同时提供背景样式美化、壁纸透明裁切与自定义显示名称/图标等个性化功能。</p>
-
-      <h2>2. 快捷启动与第三方应用免责</h2>
-      <ul>
-        <li>本应用仅通过 iOS 系统支持的 URL Scheme 或 Universal Link 唤起您设备上已安装的第三方应用，不代理、拦截、修改或存储任何第三方应用的账号、内容与数据。</li>
-        <li>若第三方应用变更、移除其公开唤起协议，或您未在设备上安装对应应用，可能导致快捷方式暂时无法跳转。本应用所展示的第三方应用名称与图标归其各自权利人所有，仅作本地快捷识别用途。</li>
-      </ul>
-
-      <h2>3. 隐私伪装与自定义图标合规使用</h2>
-      <ul>
-        <li>本应用提供的自定义显示名称与图标（隐私伪装）功能仅作用于您个人设备主屏幕上的本地小组件展示，用于保护个人屏幕隐私与桌面美学整理。</li>
-        <li>您应确保自定义导入的图片及名称合法合规、不侵犯任何第三方知识产权或其他合法权益，且不得将本应用用于任何违法或不当用途。</li>
-      </ul>
-
-      <h2>4. 广告与功能解锁</h2>
-      <p>本应用当前免费提供下载与核心功能，并集成 Google AdMob 激励视频广告以免费解锁部分进阶外观或自定义功能。激励广告的可用性取决于网络连接及第三方广告平台填充情况。</p>
-
-      <h2>5. 隐私保护</h2>
-      <p>我们对您个人隐私的保护遵循 <a href="./privacy-policy.html">《密格Widget 隐私政策》</a>，该政策构成本协议不可分割的组成部分。</p>
-
-      <h2>6. 许可协议与条款变更</h2>
-      <p>本应用通过 Apple App Store 分发，同时适用 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准最终用户许可协议（Standard EULA）</a>。我们可能随版本迭代适时更新本协议，更新后的条款将在本页面公布并生效。</p>
-
-      <h2>7. 联系我们</h2>
-      <p>如对本协议有任何疑问，请通过 <a href="./support.html">技术支持页面</a> 或 App Store 应用页面上的支持方式联系开发者。</p>
-    </section>
-
-    <section class="card">
       <h1>MiniGrid Terms of Use</h1>
       <div class="meta">Last Updated: December 2026</div>
-      <p>Welcome to <strong>MiniGrid (密格Widget)</strong>. By downloading, installing, or using this app, you agree to be bound by these Terms of Use.</p>
+      <p>Welcome to <strong>MiniGrid</strong> (also known as 小小widget). By downloading, installing, or using this app, you agree to be bound by these Terms of Use.</p>
 
       <h2>1. Description of Service</h2>
-      <p>MiniGrid is an on-device iOS Home Screen widget utility that lets you organize and launch installed apps from high-density widgets, with customizable backgrounds, wallpaper transparency cropping, and personalized display names and icons.</p>
+      <p>MiniGrid is an on-device iOS Home Screen widget utility that lets you organize and launch installed apps from high-density widgets, with customizable backgrounds, wallpaper transparency cropping, personalized display names and icons, and cutout sticker widgets.</p>
 
       <h2>2. Third-Party App Launching &amp; Disclaimer</h2>
       <ul>
         <li>MiniGrid launches installed third-party apps strictly via standard iOS URL Schemes or Universal Links. It does not proxy, intercept, modify, or access any accounts, content, or data within third-party apps.</li>
-        <li>Shortcut availability depends on whether the target app is installed and continues to support its launch scheme. All third-party app names and trademarks belong to their respective owners and are used solely for local shortcut identification.</li>
+        <li>Shortcut availability depends on whether the target app is installed on your device and continues to support its public launch scheme. All third-party app names, logos, and trademarks belong to their respective owners and are used solely for local shortcut identification.</li>
       </ul>
 
-      <h2>3. Custom Icons &amp; Privacy Disguise</h2>
+      <h2>3. Custom Icons, Stickers &amp; User Content</h2>
       <ul>
-        <li>Custom display names and disguised icons apply solely to your local Home Screen widgets for personal privacy and aesthetic customization.</li>
-        <li>You are responsible for ensuring that any custom images or labels you import comply with applicable laws and do not infringe third-party rights.</li>
+        <li>Custom display names, custom icons, and cutout stickers apply solely to your local Home Screen widgets for personal organization and aesthetic customization.</li>
+        <li>You are responsible for ensuring that any custom images or labels you import comply with applicable laws and do not infringe third-party intellectual property or other legal rights.</li>
       </ul>
 
-      <h2>4. Advertising &amp; Rewarded Unlocks</h2>
-      <p>MiniGrid is free to download and integrates Google AdMob rewarded video ads to unlock optional appearance and customization features at no cost. Ad availability depends on network connectivity and third-party ad fill.</p>
+      <h2>4. Advertising &amp; Optional Rewarded Unlocks</h2>
+      <p>MiniGrid is free to download and is supported by Google AdMob advertising (including App Open, Banner, and optional Rewarded Video ads used to unlock select appearance and customization features at no cost). Ad availability depends on network connectivity and third-party ad fill.</p>
 
       <h2>5. Privacy</h2>
-      <p>Your use of MiniGrid is also governed by our <a href="./privacy-policy.html">Privacy Policy</a>.</p>
+      <p>Your use of MiniGrid is also governed by our <a href="./privacy-policy.html">Privacy Policy</a>, which forms an integral part of these Terms.</p>
 
       <h2>6. License &amp; Updates</h2>
       <p>MiniGrid is licensed via the Apple App Store under Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Standard End User License Agreement (EULA)</a>. We may update these Terms from time to time; the latest version will always be posted on this page.</p>
 
       <h2>7. Contact</h2>
       <p>If you have any questions regarding these Terms, please reach out via our <a href="./support.html">Support page</a> or the Support link on the App Store product page.</p>
+
+      <div class="footer-links">
+        <a href="./support.html">Support &amp; User Guide</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+      </div>
     </section>
   </main>
 </body>
